@@ -8,7 +8,8 @@ from contextlib import contextmanager
 from storage.models import Product, PricePoint, SearchRecord, TrendData, StatsData
 
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "price_compare.db")
+DEFAULT_DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "price_compare.db")
+DB_PATH = os.environ.get("BIJIA_DB_PATH") or DEFAULT_DB_PATH
 
 
 def get_db_path():
